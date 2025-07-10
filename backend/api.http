@@ -1,0 +1,74 @@
+// usable only with `REST Client` extension
+
+// also defines the usage in Frontend
+
+POST http://localhost:9090/register HTTP/1.1
+content-Type: application/json
+
+{
+  "username": "Chandra1112",
+  "password": "Chandra12",
+  "email": "chandra@gmail.com",
+  "name": "ChandraPrakash"
+}
+
+###
+
+POST http://localhost:9090/login HTTP/1.1
+content-Type: application/json
+
+{
+  "email":"chandra@gmail.com",
+  "password": "Chandra12"
+}
+
+###
+
+// do this one in Postman
+POST http://localhost:9090/update-profile-picture HTTP/1.1
+content-Type: application/json
+{
+  "token": ,
+  "profile_picture":  // this have the same field name as used in multer.single(fieldname) ; type will be file
+}
+
+###
+
+GET http://localhost:9090/get_user_and_profile
+content-Type: application/json
+
+{
+  "token":"3a7c98d761c8214d7b3f59b3a2958e8cedc02842a69c481f2a034818ba60bbab"
+}
+
+###
+
+//unable to perform this from here so do it from Thunder Client or Postman
+POST http://localhost:9090/update_profile_data HTTP/1.1
+content-Type: application/json
+{
+  "token" : "3a7c98d761c8214d7b3f59b3a2958e8cedc02842a69c481f2a034818ba60bbab",
+  "bio": "Lover boi",
+  "currentPost": "Student",
+  "pastWork": [
+    {
+        "company": "Shr_Ch_Company",
+        "position": "Guard",
+        "years": "0.3"
+    }
+  ],
+  "education": [ 
+    {
+        "school":"KGEC",
+        "degree":"B.tech",
+        "fieldOfStudy":"IT"
+    }
+  ]
+}
+
+###
+
+GET http://localhost:9090/user/get_all_users
+
+
+
