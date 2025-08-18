@@ -119,9 +119,11 @@ export const login = async (req, res) => {
 
     await User.updateOne({ _id: user._id }, { token }); // token is alias/shorthand syntax of using token: token
 
-    return res.json({ token });
+    return res.json({ token: token });
     //
-  } catch (error) {}
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
 };
 
 //uploading profile picture
